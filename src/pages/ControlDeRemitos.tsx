@@ -56,8 +56,8 @@ const ControlDeRemitos: React.FC = () => {
     }, []);
 
     const mostrarSabado = tablaManual._configuracion?.mostrarSabado === true;
-    const diasVisibles = mostrarSabado ? DIAS : DIAS.slice(0, 5);
-    const totalVisitas = diasVisibles.reduce((total, dia) =>
+    const diasVisibles: ReadonlyArray<(typeof DIAS)[number]> = mostrarSabado ? DIAS : DIAS.slice(0, 5);
+    const totalVisitas = diasVisibles.reduce<number>((total, dia) =>
         total + TURNOS.reduce((suma, turno) => suma + visitasDelTurno(tablaManual, `${dia}_${turno}`).length, 0), 0
     );
     const visitasSabado = TURNOS.reduce((total, turno) =>
